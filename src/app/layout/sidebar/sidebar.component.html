@@ -1,0 +1,6 @@
+<mat-nav-list>
+  <a mat-list-item *ngFor="let l of links" [routerLink]="l.route">
+    <mat-icon aria-hidden="true">{{ l.icon }}</mat-icon>
+    <span>{{ l.label }}</span>
+  </a>
+</mat-nav-list>

@@ -1,0 +1,29 @@
+<h2 mat-dialog-title>{{ data ? 'Editar' : 'Nueva' }} inscripción</h2>
+<mat-dialog-content>
+  <form [formGroup]="form" style="display:grid; gap:12px; width:100%;">
+    <mat-form-field appearance="fill">
+      <mat-label>Alumno</mat-label>
+      <mat-select formControlName="alumnoId">
+        <mat-option *ngFor="let a of (alumnos$ | async)" [value]="a.id">{{a.nombre}}</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="fill">
+      <mat-label>Curso</mat-label>
+      <mat-select formControlName="cursoId">
+        <mat-option *ngFor="let c of (cursos$ | async)" [value]="c.id">{{c.nombre}}</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="fill">
+      <mat-label>Fecha</mat-label>
+      <input matInput [matDatepicker]="picker" formControlName="fecha">
+      <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+      <mat-datepicker #picker></mat-datepicker>
+    </mat-form-field>
+  </form>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-button mat-dialog-close>Cancelar</button>
+  <button mat-flat-button color="primary" (click)="save()" [disabled]="form.invalid">Guardar</button>
+</mat-dialog-actions>

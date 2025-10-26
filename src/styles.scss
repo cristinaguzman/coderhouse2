@@ -1,0 +1,9 @@
+// Angular Material theme (simple prebuilt)
+@import '@angular/material/prebuilt-themes/indigo-pink.css';
+
+html, body { height: 100%; }
+body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+.app-container { height: 100vh; }
+.sidenav { width: 260px; }
+.toolbar-title { font-weight: 500; }
+.table-actions { display:flex; gap:.5rem; }
